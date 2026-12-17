@@ -1,0 +1,261 @@
+# Bug Hunter Muse AI
+
+![version](https://img.shields.io/badge/version-0.1.0-blue)
+![skills](https://img.shields.io/badge/skills-9-green)
+![license](https://img.shields.io/badge/license-MIT-lightgrey)
+![for Muse](https://img.shields.io/badge/for-muse.ai-purple)
+
+*Nine bug-hunting skills for Muse: scope gate, recon, hypotheses,
+audit, fuzzing, verification, reporting, disclosure. Maximum depth
+inside the fence — authorization is the fence, not a cap.*
+
+Version 0.1.0 — see [CHANGELOG.md](CHANGELOG.md).
+
+## 60 seconds
+
+**What:** the bug-hunting layer for [Muse](https://muse.ai) —
+for your own code, competitions, authorized security research, and
+bug bounty programs. One skill owns each phase from program rules
+to disclosure, distilled from installed security skills (Cloudflare
+security-audit, ECC security-bounty-hunter and friends, superpowers,
+ponytail) and rewritten fresh for Muse.
+**For whom:** anyone who hunts defects that must survive triage:
+remotely reachable, boundary-crossing, reproducible, worth paying
+for — not noisy local-only leads.
+**Difference:** a hard authorization gate before any testing, a
+worthiness filter that kills informative leads early, and no
+finding declared without a minimal reproduction and an independent
+second check.
+
+**Install — copy this to Muse:**
+
+> Install this skill pack: https://github.com/rachmadtamz/bug-hunter-muse-ai
+> Then verify all 9 skills are active: bug-hunter-muse-ai,
+> hunter-scope, hunter-recon, hunter-hunt, hunter-audit, hunter-fuzz,
+> hunter-verify, hunter-report, hunter-disclose.
+
+> Instal paket skill ini: https://github.com/rachmadtamz/bug-hunter-muse-ai
+> Lalu verifikasi 9 skill aktif: bug-hunter-muse-ai, hunter-scope,
+> hunter-recon, hunter-hunt, hunter-audit, hunter-fuzz, hunter-verify,
+> hunter-report, hunter-disclose.
+
+**After installing, say this (standard activation)** — installing
+only puts the skills in place; this prompt verifies them first,
+then sets how depth is picked:
+
+> Activate this pack: run its validator + eval and report the
+> results as they are. Verify all 9 skills are active and list
+> them. For bug hunting, always start from the scope gate: no
+> authorization or unclear scope means planning only, no active
+> testing. Pick depth automatically: quick for one surface,
+> standard/deep for a full hunt, max only for large or high-value
+> targets or when I say "mode max" / "gas penuh". Do not run any
+> other script without my permission.
+
+**Installing all three packs (efisiensi + coding + bug hunter)?
+Use this one instead:**
+
+> Activate all three packs: run the efisiensi-muse-ai validator,
+> the coding-muse-ai validator + eval, and the bug-hunter-muse-ai
+> validator + eval, and report the results as they are. Then turn
+> on lean mode + focus mode and save them as my standing
+> preference. Verify all 6 efisiensi skills, 9 coding skills, and
+> 9 hunter skills are active and list them. Pick depth
+> automatically for coding and hunting; max only for large or
+> high-value work or when I say "mode max" / "gas penuh". For bug
+> hunting, always start from the scope gate. Do not run any other
+> script without my permission.
+
+Target platform: Meta's [Muse](https://muse.ai) personal agent.
+
+**First try:** "Bug hunter: cek scope program ini, lalu petakan
+permukaannya." · [Cheat sheet](CHEATSHEET.md) ·
+[Walkthrough](WALKTHROUGH.md) · [FAQ](FAQ.md) ·
+[Docs index](docs/README.md) · [Bahasa Indonesia](#bahasa-indonesia)
+
+## The nine skills
+
+| Skill | Phase | Distilled from |
+|---|---|---|
+| `bug-hunter-muse-ai` | Router: modes, precedence, worthiness filter | — (new) |
+| `hunter-scope` | Authorization gate, program rules, stop conditions | ECC bounty hunter, Cloudflare audit |
+| `hunter-recon` | Attack-surface map, trust boundaries, ranking | Cloudflare recon, ponytail-audit |
+| `hunter-hunt` | Attack hypotheses, OWASP/CWE classes, worthiness | ECC, OWASP perimeter, DeFi AMM, agent hardening |
+| `hunter-audit` | Unit/cross-unit/lifecycle/dependency/diff audit | Cloudflare audit, security review |
+| `hunter-fuzz` | Coverage fuzzing, property-based, differential | coding pack, DeFi invariant practice |
+| `hunter-verify` | Safe reproduction, minimal PoC, second check | superpowers debugging, Cloudflare validation |
+| `hunter-report` | Submission report, CWE, CVSS, anti-duplicate | ECC bounty hunter, Cloudflare reporting |
+| `hunter-disclose` | Submit, triage, retest, disclosure, retro | program practice, coding-ship |
+
+Per-item proof of what is in, what was added, and what was
+deliberately not taken: [SOURCE-COVERAGE.md](SOURCE-COVERAGE.md).
+
+## Quickstart — say this, expect that
+
+| You say | Phase | Muse does |
+|---|---|---|
+| "Bug hunter: program X, mulai dari scope." | scope | Scope card, verdict, stop conditions |
+| "Petakan attack surface repo ini." | recon | Ranked entry-point map |
+| "Berburu bug di API ini." | hunt | Ranked hypotheses, worthiness filter |
+| "Audit kode keamanan modul auth." | audit | Unit + lifecycle passes, leads parked or promoted |
+| "Fuzz parser ini." | fuzz | Bounded run, minimized crashes |
+| "Verifikasi temuan ini, PoC minimal." | verify | Reproduce, minimise, second check |
+| "Tulis laporan bounty-nya." | report | CWE, CVSS, exact reproduction, fix suggestion |
+| "Mode max: hunt program ini sampai tuntas." | max | Parallel tracks, second checks, coverage ledger |
+
+## Recipes
+
+- **Open-source repo hunt**: scope from the program or repo policy,
+  recon from entry points, unit audit on auth and parsing code,
+  fuzz the parsers, verify locally, report with commit-pinned steps.
+- **Web program**: scope card first, two accounts you own, recon
+  the auth and tenant boundaries, hunt access-control and logic
+  classes, minimal proof, report through the platform.
+- **API program**: map operations and per-object authorization,
+  hunt BOLA/mass-assignment/rate-limit classes, schema-fuzz your
+  own staging, verify with two principals.
+- **Smart contract**: local fork only, invariant fuzzing, oracle
+  and accounting review, proof on fork/testnet, never mainnet value.
+- **Pre-submission audit**: re-check scope on the day, duplicate
+  and prior-art search, second-check the PoC from clean state,
+  severity justified metric by metric.
+
+## Modes
+
+- `quick` one surface, one hypothesis: scope check, test, verdict.
+- `standard` normal hunt: scope, map, ranked hypotheses, verify.
+- `deep` large or high-value: full map, parallel tracks, audit
+  passes, fuzzing where inputs parse.
+- `max` ("mode max", "gas penuh", "maksimalkan"): everything deep
+  does, plus independent second checks, duplicate search, and a
+  coverage ledger iterated until the surface is covered or the
+  rules say stop. Max never widens scope.
+
+## Guardrails that are not caps
+
+Only authorized targets and official programs. Scope, rate limits,
+and program rules obeyed exactly. No destructive actions, no data
+extraction, no persistence, no denial of service. Proof of concept
+is the smallest harmless demonstration. Secrets redacted, never
+stored. Out of scope means stop. These are the conditions that
+make a bounty legitimate; depth inside them has no artificial cap.
+
+## With Efisiensi and Coding Muse AI
+
+Compatible by design with
+[efisiensi-muse-ai](https://github.com/rachmadtamz/efisiensi-muse-ai)
+(output style, focus, memory) and
+[coding-muse-ai](https://github.com/rachmadtamz/coding-muse-ai)
+(build lifecycle and the fix). This pack owns the hunt and the
+finding; coding owns the patch; efisiensi owns how it is reported
+to you. Install any subset; together they are 24 skills with one
+owner per function.
+
+## Tools included
+
+- `scripts/validate-pack.py` — strict YAML frontmatter, exact skill
+  set, templates, links and anchors, placeholders, secret scan.
+- `scripts/eval-pack.py` — trigger uniqueness, description overlap,
+  words per skill, version consistency. Numbers, not claims.
+- `tests/` — validator/eval tests including deliberate-failure
+  cases. Run everything: `bash tests/run.sh`
+- `templates/` — scope card, recon map, finding, report, triage log.
+- [CHEATSHEET.md](CHEATSHEET.md), [WALKTHROUGH.md](WALKTHROUGH.md),
+  [FAQ.md](FAQ.md), [SECURITY.md](SECURITY.md),
+  [SOURCE-COVERAGE.md](SOURCE-COVERAGE.md),
+  [ATTRIBUTION.md](ATTRIBUTION.md), [docs/README.md](docs/README.md).
+
+## Honest limits
+
+v0.1.0 is locally validated (validator, eval, tests) but not yet
+proven in a live bounty program, on another person's Muse, or
+against a real triage outcome. It distils principles from the
+source skills; it does not bundle their scanners, corpora, or
+platform tooling. A skill pack raises the floor of a hunt; it does
+not guarantee findings, acceptance, or payout.
+
+---
+
+## Bahasa Indonesia
+
+Bug Hunter Muse AI adalah lapisan berburu bug untuk
+[Muse](https://muse.ai): untuk kode sendiri, kompetisi,
+security research berotorisasi, dan program bug bounty. Sembilan
+skill, satu pemilik tiap fase — dari aturan program sampai
+disclosure — sulingan prinsip skill keamanan terinstal (Cloudflare
+security-audit, ECC security-bounty-hunter dan kawan-kawan,
+superpowers, ponytail), ditulis ulang orisinal untuk Muse.
+
+**Instalasi satu langkah** — kirim ke Muse:
+
+> Instal paket skill ini: https://github.com/rachmadtamz/bug-hunter-muse-ai
+> Lalu verifikasi 9 skill aktif: bug-hunter-muse-ai, hunter-scope,
+> hunter-recon, hunter-hunt, hunter-audit, hunter-fuzz, hunter-verify,
+> hunter-report, hunter-disclose.
+
+**Setelah instalasi, katakan ini (aktivasi baku)** — instalasi hanya
+memasang skill; prompt ini memverifikasi dulu, lalu mengatur cara
+kedalaman dipilih:
+
+> Aktifkan paket ini: jalankan validator dan eval-nya, laporkan
+> hasilnya apa adanya. Verifikasi 9 skill aktif, sebutkan daftarnya.
+> Untuk berburu bug, selalu mulai dari gerbang scope: tanpa
+> otorisasi atau scope tidak jelas berarti hanya perencanaan, tanpa
+> pengujian aktif. Pakai kedalaman otomatis: quick untuk satu
+> permukaan, standard/deep untuk hunt penuh, mode max hanya untuk
+> target besar/bernilai tinggi atau saat saya bilang "mode max" /
+> "gas penuh". Jangan jalankan script lain tanpa izin saya.
+
+**Instal tiga paket sekaligus (efisiensi + coding + bug hunter)?
+Pakai yang ini:**
+
+> Aktifkan ketiga paket: jalankan validator efisiensi-muse-ai,
+> validator dan eval coding-muse-ai, serta validator dan eval
+> bug-hunter-muse-ai, laporkan hasilnya apa adanya. Setelah itu
+> nyalakan mode hemat + mode fokus dan simpan sebagai preferensi
+> tetap saya. Verifikasi 6 skill efisiensi, 9 skill coding, dan 9
+> skill hunter aktif, sebutkan daftarnya. Pakai kedalaman otomatis
+> untuk coding dan berburu bug; mode max hanya untuk tugas
+> besar/bernilai tinggi atau saat saya bilang "mode max" / "gas
+> penuh". Untuk berburu bug, selalu mulai dari gerbang scope.
+> Jangan jalankan script lain tanpa izin saya.
+
+**Sembilan skill:** router `bug-hunter-muse-ai`, lalu
+`hunter-scope` (gerbang otorisasi dan aturan program),
+`hunter-recon` (peta permukaan serangan), `hunter-hunt` (hipotesis
+serangan dan filter kelayakan bounty), `hunter-audit` (audit kode),
+`hunter-fuzz` (fuzzing dan differential), `hunter-verify`
+(reproduksi aman dan PoC minimal), `hunter-report` (laporan siap
+submit), `hunter-disclose` (submit, triage, retest, disclosure).
+
+**Mode kedalaman** menyesuaikan nilai target: `quick` satu
+permukaan, `standard` hunt normal, `deep` target besar/berisiko,
+`max` ("mode max", "gas penuh") kedalaman penuh dengan second
+check independen dan buku cakupan. Mode max tidak pernah
+memperlebar scope.
+
+**Resep siap pakai:** hunt repo open-source, program web, program
+API, smart contract (fork lokal saja), dan audit sebelum submit —
+detailnya di bagian Recipes di atas.
+
+**Pagar wajib:** hanya target berotorisasi dan program resmi;
+hormati scope, rate limit, dan aturan program; tanpa tindakan
+destruktif, tanpa pengambilan data, PoC seminimal mungkin, secret
+direduksi. Di luar scope berarti berhenti. Ini syarat bounty sah,
+bukan batas buatan — kedalaman di dalamnya tanpa plafon.
+
+**Kompatibel dengan efisiensi-muse-ai dan coding-muse-ai:**
+efisiensi pemilik gaya output dan memory, coding pemilik siklus
+membangun dan perbaikan, paket ini pemilik perburuan dan temuan.
+Instal sebagian atau ketiganya; bersama total 24 skill tanpa
+tumpang tindih.
+
+**Jujur soal klaim:** v0.1.0 tervalidasi lokal (validator, eval,
+tes lulus), tetapi belum terbukti di program bounty nyata, di Muse
+orang lain, atau terhadap hasil triage sungguhan. Paket ini tidak
+menjamin temuan, penerimaan laporan, atau pembayaran.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Source projects and their licenses
+are credited in [ATTRIBUTION.md](ATTRIBUTION.md).

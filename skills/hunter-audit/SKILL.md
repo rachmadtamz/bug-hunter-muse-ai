@@ -1,0 +1,66 @@
+---
+name: hunter-audit
+description: Source-code security audit for bug hunting. Use when reading code to find defects, or when the user says "audit kode keamanan", "code audit", "unit review", "cross-unit", "lifecycle audit", "dependency reachability", "diff review keamanan", "whole repo audit". Read-only by default; findings need a concrete affected principal and asset.
+---
+
+# Hunter Audit — Reading Code Like an Attacker
+
+Audit finds defects whose cause is visible in source before any
+packet is sent. It works the same on the user's own code, a
+competition codebase, an open-source repo under a program, or an
+authorized research target — the scope card decides which.
+
+## Guard
+
+Authorized code and targets only; program rules and rate limits
+bind any live follow-up. Audit is read-only unless the user asks
+for fixes (then the coding pack owns the patch). No data
+extraction, minimal proof, secrets redacted and never copied into
+notes.
+
+## Passes, each hunting a different defect shape
+
+- **Unit pass**: one module or a handful of related files at a
+  time, read fully. Finds defects whose cause and missing control
+  live together: unchecked input, wrong comparison, missing
+  authorization on one handler among many.
+- **Cross-unit pass**: follow the open questions units raised —
+  a check in one place, its bypass in another; a value validated
+  here, trusted there. Most serious findings need two units.
+- **Lifecycle pass**: one state family end to end — sessions,
+  tokens, invites, resets, grants, cached decisions. Hunt states
+  that ended, expired, or changed owner yet are still accepted,
+  and races between check and use.
+- **Dependency pass**: for each locked dependency with a known
+  advisory, one reachability verdict: does this code actually
+  reach the vulnerable path with attacker-controlled input?
+  Unreachable advisories are notes, not findings.
+- **Diff pass**: review one change for defects it introduces,
+  including weakened checks and new entry points, against the
+  pre-change behavior.
+- **Whole-repo pass**: map first (entry points, data flows, auth
+  decisions), then read deep where a mistake costs most. Report
+  what was not read.
+
+## Reading discipline
+
+- Trace attacker-controlled data from entry to sink; mark every
+  validation, encoding, and authorization decision on the path.
+  A control that exists but is not on the path does not exist.
+- Compare sibling handlers: the one that differs is the finding
+  candidate. Framework defaults are controls; hand-rolled
+  replacements are suspects.
+- For contracts: entrypoints, value flow, external calls and
+  their ordering, oracle sources, admin powers, upgrade surface.
+- For agent/AI code: where untrusted content becomes tool calls,
+  file writes, or memory; authorization at the action boundary,
+  not only at the prompt.
+- Every candidate names principal, asset, and boundary crossed,
+  or it is parked as a lead. Candidates go to `hunter-verify`;
+  audit alone never declares a confirmed finding.
+
+## Coverage ledger
+
+Record units read, passes run, leads parked with reasons, and
+areas deliberately skipped. In max mode, a second independent
+pass re-reads the units the first pass left most open.
