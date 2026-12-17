@@ -22,6 +22,7 @@ STOP = set("the a an and or of to in for with when use user says this that "
 REQUIRED = [
     "README.md", "CHANGELOG.md", "CHEATSHEET.md", "WALKTHROUGH.md",
     "FAQ.md", "SECURITY.md", "SOURCE-COVERAGE.md", "ATTRIBUTION.md",
+    "GAP-HUNT.md",
     "LICENSE", "docs/README.md", "scripts/validate-pack.py",
     "scripts/eval-pack.py", "tests/test_scripts.py", "tests/run.sh",
     ".github/workflows/validate.yml",
@@ -67,7 +68,10 @@ def main(argv):
             "name": p.parent.name,
             "words": len(text.split()),
             "description_chars": len(d),
-            "triggers": [t.lower() for t in re.findall(r'"([^"]+)"', d)],
+            # Normalize case/punctuation/spacing so "bug-hunter" and
+            # "bug hunter" count as the same claimed trigger.
+            "triggers": [" ".join(re.findall(r"[a-z0-9]+", t.lower()))
+                         for t in re.findall(r'"([^"]+)"', d)],
             "content_words": sorted({w for w in re.findall(r"[a-z][a-z-]{2,}", d.lower())
                                      if w not in STOP}),
         })

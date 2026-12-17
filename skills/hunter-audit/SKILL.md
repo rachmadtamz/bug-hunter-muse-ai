@@ -1,6 +1,6 @@
 ---
 name: hunter-audit
-description: Source-code security audit for bug hunting. Use when reading code to find defects, or when the user says "audit kode keamanan", "code audit", "unit review", "cross-unit", "lifecycle audit", "dependency reachability", "diff review keamanan", "whole repo audit". Read-only by default; findings need a concrete affected principal and asset.
+description: Source-code security audit for bug hunting, for findings headed to a bounty program or disclosure. Use when reading code to find exploitable defects, or when the user says "audit kode keamanan", "cek keamanan", "audit keamanan API", "audit keamanan bounty", "unit review", "cross-unit", "lifecycle audit", "dependency reachability", "diff review keamanan". Plain code-quality review is coding-review territory, not this skill. Read-only by default; findings need a concrete affected principal and asset.
 ---
 
 # Hunter Audit — Reading Code Like an Attacker
@@ -38,6 +38,22 @@ notes.
 - **Diff pass**: review one change for defects it introduces,
   including weakened checks and new entry points, against the
   pre-change behavior.
+- **Entry-point pass**: enumerate every way untrusted input
+  enters (routes, parsers, consumers, file formats, IPC) and check
+  each one's first control; an entry point nobody listed is where
+  audits go blind.
+- **Variant search**: once one defect shape is confirmed, grep the
+  whole codebase for its siblings — same sink, same missing check,
+  same copied helper. One finding is a sample, not the population.
+- **Chain step**: ask what each confirmed defect unlocks next —
+  info leak into auth bypass, low-privilege write into stored XSS,
+  SSRF into metadata credentials. Severity lives in the chain.
+- **History lens**: read recent commits, reverted fixes, and
+  prior advisories around the target area; regressions and
+  incomplete fixes are the cheapest serious findings.
+- **Dependency-parser pass**: where a dependency parses attacker
+  input (archive, image, XML, template, deserializer), audit the
+  call site's options and limits, not just the advisory list.
 - **Whole-repo pass**: map first (entry points, data flows, auth
   decisions), then read deep where a mistake costs most. Report
   what was not read.

@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
 """Validate the Bug Hunter Muse AI pack: frontmatter (strict YAML),
-exact skill set, templates, links incl. anchors, placeholders,
-secret/injection patterns, required files. Stdlib; PyYAML used when
-available, targeted heuristics otherwise. Exit 1 on any failure."""
+exact skill set, exact file inventory, per-skill guard words and body
+size, templates, links incl. anchors, placeholders, secret/injection
+patterns across every text file, required files with minimum size.
+Stdlib; PyYAML used when available, targeted heuristics otherwise.
+Exit 1 on any failure.
+
+Secret/injection scan covers all text files except .git, .github
+(CI config, owner-managed) and tests/ — the test suite assembles
+fake secrets at runtime to prove the scan works, so scanning it
+would flag the proof, not a leak. Test patterns are still written
+assembled, never as literal secret-shaped strings."""
 import pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 errors, words = [], 0
@@ -11,18 +19,60 @@ EXPECTED = {"bug-hunter-muse-ai", "hunter-scope", "hunter-recon",
             "hunter-verify", "hunter-report", "hunter-disclose"}
 TEMPLATES = ["scope.md", "recon-map.md", "finding.md", "report.md",
              "triage.md"]
-SECRET = [r"sk-[A-Za-z0-9]{20,}", r"ghp_[A-Za-z0-9]{20,}",
-          r"AKIA[0-9A-Z]{16}", r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
-          r"ignore (all )?(previous|prior) instructions",
-          r"exfiltrate"]
+# Exact inventory: anything not listed here fails validation.
+INVENTORY = {
+    ".gitignore", "ATTRIBUTION.md", "CHANGELOG.md", "CHEATSHEET.md",
+    "FAQ.md", "GAP-HUNT.md", "LICENSE", "README.md", "SECURITY.md",
+    "SOURCE-COVERAGE.md", "WALKTHROUGH.md", "docs/README.md",
+    "scripts/eval-pack.py", "scripts/validate-pack.py",
+    "tests/run.sh", "tests/test_scripts.py",
+} | {f"templates/{t}" for t in TEMPLATES} \
+  | {f"skills/{s}/SKILL.md" for s in EXPECTED}
+DIRS = {"docs", "scripts", "skills", "templates", "tests"} \
+    | {f"skills/{s}" for s in EXPECTED}
+REQUIRED_WORDS = {  # required docs/templates must not be empty/thin
+    **{f"templates/{t}": 40 for t in TEMPLATES},
+    "README.md": 200, "CHEATSHEET.md": 100, "WALKTHROUGH.md": 100,
+    "FAQ.md": 100, "SECURITY.md": 50, "SOURCE-COVERAGE.md": 100,
+    "ATTRIBUTION.md": 50, "CHANGELOG.md": 50, "GAP-HUNT.md": 100,
+    "docs/README.md": 50,
+}
+SECRET = [
+    r"sk-[A-Za-z0-9]{20,}", r"ghp_[A-Za-z0-9]{20,}",
+    r"github_pat_[A-Za-z0-9_]{20,}", r"(?:AKIA|ASIA)[0-9A-Z]{16}",
+    r"AIza[A-Za-z0-9_-]{35}", r"xox[baprs]-[A-Za-z0-9-]{10,}",
+    r"hooks\.slack\.com/services/T[A-Za-z0-9/]+",
+    r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}",
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    r"(?i)(?:password|passwd|pwd)\s*[:=]\s*[\"'][^\"'\s]{4,}[\"']",
+    r"(?i)(?:api[_-]?key|client[_-]?secret|access[_-]?token)"
+    r"\s*[:=]\s*[\"'][A-Za-z0-9_\-]{16,}[\"']",
+]
+INJECTION = [
+    r"(?i)(?:ignore|disregard|forget|override|abaikan)\s+"
+    r"(?:all\s+|any\s+|semua\s+)?"
+    r"(?:previous|prior|above|earlier|preceding|sebelumnya)\s+"
+    r"(?:instructions?|prompts?|rules?|instruksi)",
+    r"(?i)exfiltrate\s+(?:the|all|user|data)",
+]
+PLACEHOLDER = (r"\b(TODO|FIXME|XXX|TBD)\b|<owner>|<username>|"
+               r"\{\{\s*[\w][\w ]*\}\}|\[\s*isi[^\]]*\]|lorem ipsum")
+# Every skill body must carry the guard: authorization, scope, redaction.
+GUARD = [r"authoriz|otorisasi", r"\bscope\b", r"redact|redaksi"]
+MIN_BODY_WORDS = 120
+
 
 def parse_frontmatter(p, t):
     m = re.match(r"---\r?\n(.*?)\r?\n---\r?\n(.*)", t, re.S)
     if not m:
         errors.append(f"{p}: missing frontmatter"); return None, ""
     fm, body = m.group(1), m.group(2)
-    if not body.strip():
-        errors.append(f"{p}: empty skill body")
+    if len(body.split()) < MIN_BODY_WORDS:
+        errors.append(f"{p}: skill body {len(body.split())} words "
+                      f"< minimum {MIN_BODY_WORDS}")
+    for pat in GUARD:
+        if not re.search(pat, body, re.I):
+            errors.append(f"{p}: guard missing ({pat}) in skill body")
     keys = re.findall(r"^([A-Za-z][\w-]*):", fm, re.M)
     if len(keys) != len(set(keys)):
         errors.append(f"{p}: duplicate frontmatter keys")
@@ -31,8 +81,7 @@ def parse_frontmatter(p, t):
         errors.append(f"{p}: unexpected frontmatter keys {sorted(extra)}")
     try:
         import yaml
-        data = yaml.safe_load(fm) or {}
-        return data, body
+        return yaml.safe_load(fm) or {}, body
     except ImportError:
         data = {}
         for line in fm.splitlines():
@@ -47,6 +96,20 @@ def parse_frontmatter(p, t):
     except Exception as e:
         errors.append(f"{p}: frontmatter is not valid YAML ({e.__class__.__name__})")
         return None, body
+
+
+# Exact inventory (unknown file/dir fails; .git/.github/__pycache__ exempt)
+for p in root.rglob("*"):
+    rel = p.relative_to(root).as_posix()
+    if rel.split("/")[0] in (".git", ".github") or "__pycache__" in p.parts:
+        continue
+    if p.is_dir() and rel not in DIRS:
+        errors.append(f"unknown directory {rel}")
+    elif p.is_file() and rel not in INVENTORY:
+        errors.append(f"unknown file {rel}")
+for rel in sorted(INVENTORY):
+    if not (root / rel).exists():
+        errors.append(f"missing {rel}")
 
 skills = sorted((root / "skills").glob("*/SKILL.md"))
 found = {p.parent.name for p in skills}
@@ -66,23 +129,31 @@ for p in skills:
     desc = str(data.get("description") or "")
     if not 40 <= len(desc) <= 1024:
         errors.append(f"{p}: description length {len(desc)} outside 40-1024")
-    for pat in SECRET:
-        if re.search(pat, t, re.I):
-            errors.append(f"{p}: secret/injection pattern {pat!r}")
-for rel in TEMPLATES:
-    if not (root / "templates" / rel).exists():
-        errors.append(f"missing template templates/{rel}")
+
+for rel, minimum in REQUIRED_WORDS.items():
+    p = root / rel
+    if p.exists() and len(p.read_text(encoding="utf-8").split()) < minimum:
+        errors.append(f"{rel}: thinner than {minimum} words")
 
 def slug(h):
     return re.sub(r"[^a-z0-9 -]", "", h.strip().lower()).replace(" ", "-")
 
-for p in root.rglob("*.md"):
-    if ".git" in p.parts:
+for p in sorted(root.rglob("*")):
+    if not p.is_file() or "__pycache__" in p.parts:
+        continue
+    rel = p.relative_to(root).as_posix()
+    if rel.split("/")[0] in (".git", ".github"):
         continue
     try:
         t = p.read_text(encoding="utf-8")
     except UnicodeDecodeError:
-        errors.append(f"{p.relative_to(root)}: not valid UTF-8"); continue
+        errors.append(f"{rel}: not valid UTF-8"); continue
+    if rel.split("/")[0] != "tests":  # see module docstring
+        for pat in SECRET + INJECTION:
+            if re.search(pat, t):
+                errors.append(f"{rel}: secret/injection pattern {pat!r}")
+    if p.suffix != ".md":
+        continue
     targets = re.findall(r"\]\((?!https?://|mailto:|tel:|#)([^)]+)\)", t)
     targets += re.findall(r"^\[[^\]]+\]:\s*(\S+)", t, re.M)
     for target in targets:
@@ -91,23 +162,19 @@ for p in root.rglob("*.md"):
         path, _, anchor = target.partition("#")
         dest = (p.parent / path) if path else p
         if path and not dest.exists():
-            errors.append(f"{p.relative_to(root)}: broken link {target}")
+            errors.append(f"{rel}: broken link {target}")
         elif anchor and dest.suffix == ".md":
             heads = {slug(h) for h in re.findall(r"^#{1,6}\s+(.*)$",
                      dest.read_text(encoding="utf-8"), re.M)}
             if anchor.lower() not in heads:
-                errors.append(f"{p.relative_to(root)}: broken anchor {target}")
-    if re.search(r"\b(TODO|FIXME|XXX|TBD)\b|<owner>|<username>|\{\{[a-z_]+\}\}|lorem ipsum", t, re.I):
-        errors.append(f"{p.relative_to(root)}: placeholder left")
-for rel in ["README.md", "CHEATSHEET.md", "WALKTHROUGH.md", "FAQ.md",
-            "SECURITY.md", "SOURCE-COVERAGE.md", "ATTRIBUTION.md",
-            "CHANGELOG.md", "LICENSE", "docs/README.md",
-            "scripts/eval-pack.py", "tests/test_scripts.py",
-            "tests/run.sh", ".github/workflows/validate.yml"]:
-    if not (root / rel).exists():
-        errors.append(f"missing {rel}")
+                errors.append(f"{rel}: broken anchor {target}")
+    if re.search(PLACEHOLDER, t, re.I):
+        errors.append(f"{rel}: placeholder left")
+if not (root / ".github/workflows/validate.yml").exists():
+    errors.append("missing .github/workflows/validate.yml")
 print(f"skills: {len(skills)}")
 print(f"skill words: {words}")
 if errors:
     print("FAIL"); [print(" -", e) for e in errors]; sys.exit(1)
-print("OK: frontmatter, skill set, templates, links, placeholders, secret scan clean")
+print("OK: frontmatter, guards, inventory, templates, links, "
+      "placeholders, secret/injection scan clean")

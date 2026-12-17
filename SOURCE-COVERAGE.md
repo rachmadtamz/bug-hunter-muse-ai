@@ -38,6 +38,7 @@ text is copied verbatim anywhere in this pack.
 | Diff review workflow | ADA | `hunter-audit` diff pass |
 | Second check / false-positive kill | ADA | `hunter-verify` independent check |
 | Recon and attack-class catalogues | SEBAGIAN | Classes distilled into `hunter-hunt`; the source's large per-class files and agent orchestration scripts not carried |
+| Entry-point, variant-search, chain, history, dependency-parser passes | ADA | Added v0.2.0 gap hunt: five passes in `hunter-audit`, recon sources (JS bundles, git history, manifests, dangling DNS) in `hunter-recon` |
 | Coverage ledger | ADA | Hunt ledger in router, audit coverage ledger |
 | Bundled Node tooling and report schema | TIDAK DIAMBIL | Pack stays instruction-only; templates replace schema |
 
@@ -98,6 +99,17 @@ skills, so triggers stay one-owner-per-phase.
 | security-scan (AgentShield config audit) | SEBAGIAN | Agent/CI configuration as attack surface; the scanner tool itself not bundled |
 | agent-architecture-audit, production-audit, workspace-surface-audit, automation-audit-ops, click-path-audit, performance-audit, rea-ci-tests-audit, ecc-tools-cost-audit | TIDAK DIAMBIL | Quality/ops/cost audits, not vulnerability hunting; ponytail-audit already covers map-first audit |
 | a11y-debugging, cookie-debugging, memory-leak-debugging, debug-optimize-lcp, agent-introspection-debugging, debugging-and-error-recovery | TIDAK DIAMBIL | General debugging; `coding-debug` owns it, hunter-verify takes the reproduction discipline only |
+
+## v0.2.0 gap-hunt additions (principle sources)
+
+| Item | Status | Where |
+|---|---|---|
+| Identity-protocol classes (JWT/OAuth/OIDC/SAML) | ADA | `hunter-hunt`; principle from ECC framework lenses + OWASP perimeter catalogue |
+| Protocol-edge classes (smuggling, host header, CRLF, WebSocket, CORS, clickjacking, open redirect) | ADA | `hunter-hunt`; OWASP perimeter principle |
+| Supply-chain classes (dependency confusion, typosquat, CI/CD poisoning) | ADA | `hunter-hunt`; security-and-hardening supply-chain triage, deepened |
+| Cloud IAM escalation, metadata chain, subdomain takeover | ADA | `hunter-hunt`, `hunter-recon`; perimeter principle |
+| Parser depth (zip slip, ReDoS, prototype pollution, timing, XXE/deserialization/template) | ADA | `hunter-hunt`; Cloudflare catalogue principle |
+| Validator hardening (inventory, guard check, repo-wide secret scan) | ADA | `scripts/validate-pack.py`; found by attacking this pack itself, see GAP-HUNT.md |
 
 ## Added by this pack (not in sources)
 

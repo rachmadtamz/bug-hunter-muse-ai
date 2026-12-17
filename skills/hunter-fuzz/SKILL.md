@@ -1,6 +1,6 @@
 ---
 name: hunter-fuzz
-description: Fuzzing and differential testing for bug hunting. Use when inputs are parsed or transformed, or when the user says "fuzzing", "fuzz target", "property-based", "differential testing", "parser fuzz", "crash hunting", "invariant test". Local or authorized targets only, bounded runs, crashes minimized before reporting.
+description: Fuzzing and differential testing for bug hunting. Use when inputs are parsed or transformed, or when the user says "fuzzing", "fuzz target", "property-based", "differential testing", "parser fuzz", "crash hunting", "invariant test", "cari bug dengan fuzzing". For discovering unknown defects, not fixing a known bug — that is coding-debug. Local or authorized targets only, bounded runs, crashes minimized before reporting.
 ---
 
 # Hunter Fuzz — Let Machines Find the Edge Cases
@@ -14,7 +14,8 @@ defect, not a pile of crashes.
 
 Fuzz only code and targets you are authorized to test — your own
 builds, local checkouts, forks/testnets, or program assets whose
-rules explicitly allow automated testing, inside their rate
+rules explicitly allow automated testing, inside scope and
+their rate
 limits. Never fuzz production shared infrastructure to exhaustion;
 resource-exhaustion findings need the program's explicit blessing
 and the gentlest possible proof. Secrets in corpora are redacted.

@@ -1,6 +1,6 @@
 # Bug Hunter Muse AI
 
-![version](https://img.shields.io/badge/version-0.1.0-blue)
+![version](https://img.shields.io/badge/version-0.2.0-blue)
 ![skills](https://img.shields.io/badge/skills-9-green)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 ![for Muse](https://img.shields.io/badge/for-muse.ai-purple)
@@ -9,7 +9,7 @@
 audit, fuzzing, verification, reporting, disclosure. Maximum depth
 inside the fence — authorization is the fence, not a cap.*
 
-Version 0.1.0 — see [CHANGELOG.md](CHANGELOG.md).
+Version 0.2.0 — see [CHANGELOG.md](CHANGELOG.md) and the [GAP-HUNT.md](GAP-HUNT.md) record.
 
 ## 60 seconds
 
@@ -167,7 +167,7 @@ owner per function.
 
 ## Honest limits
 
-v0.1.0 is locally validated (validator, eval, tests) but not yet
+v0.2.0 is locally validated (validator, eval, tests) but not yet
 proven in a live bounty program, on another person's Muse, or
 against a real triage outcome. It distils principles from the
 source skills; it does not bundle their scanners, corpora, or
@@ -250,7 +250,7 @@ membangun dan perbaikan, paket ini pemilik perburuan dan temuan.
 Instal sebagian atau ketiganya; bersama total 24 skill tanpa
 tumpang tindih.
 
-**Jujur soal klaim:** v0.1.0 tervalidasi lokal (validator, eval,
+**Jujur soal klaim:** v0.2.0 tervalidasi lokal (validator, eval,
 tes lulus), tetapi belum terbukti di program bounty nyata, di Muse
 orang lain, atau terhadap hasil triage sungguhan. Paket ini tidak
 menjamin temuan, penerimaan laporan, atau pembayaran.

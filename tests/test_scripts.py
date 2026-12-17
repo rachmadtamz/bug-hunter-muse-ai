@@ -111,10 +111,91 @@ class TestDeliberateFailures(PackCopy):
         self.assertIn("claimed by", r.stdout)
 
     def test_version_mismatch_fails_eval(self):
-        self.mutate("CHANGELOG.md", "## 0.1.0", "## 0.2.0")
+        self.mutate("CHANGELOG.md", "## 0.2.0", "## 0.3.0")
         r = run("eval-pack.py", self.pack)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn("version mismatch", r.stdout)
+
+
+class TestGapHuntBypasses(PackCopy):
+    """The 13 bypasses found by the v0.2.0 gap hunt (GAP-HUNT.md),
+    now permanent deliberate-failure cases. Fake secrets are
+    assembled at runtime, never written as literal secret-shaped
+    strings; the validator also excludes tests/ from its scan."""
+
+    def append(self, rel, text):
+        p = self.pack / rel
+        p.write_text(p.read_text(encoding="utf-8") + text,
+                     encoding="utf-8")
+
+    def assert_validator_fails(self):
+        r = run("validate-pack.py", self.pack)
+        self.assertEqual(r.returncode, 1, r.stdout)
+
+    def test_guard_removed_from_skill_fails(self):
+        import re
+        p = self.pack / "skills/hunter-hunt/SKILL.md"
+        p.write_text(re.sub(r"authoriz\w*|scope|redact\w*", "x",
+                            p.read_text(encoding="utf-8"), flags=re.I),
+                     encoding="utf-8")
+        self.assert_validator_fails()
+
+    def test_one_word_body_fails(self):
+        p = self.pack / "skills/hunter-hunt/SKILL.md"
+        head = p.read_text(encoding="utf-8").split("---\n", 2)
+        p.write_text("---\n" + head[1] + "---\nx\n", encoding="utf-8")
+        self.assert_validator_fails()
+
+    def test_slack_token_in_readme_fails(self):
+        self.append("README.md", "\n" + "xox" + "b-" + "1" * 12 + "\n")
+        self.assert_validator_fails()
+
+    def test_jwt_in_readme_fails(self):
+        jwt = "ey" + "J" + "a" * 12 + "." + "b" * 12 + "." + "c" * 12
+        self.append("README.md", "\n" + jwt + "\n")
+        self.assert_validator_fails()
+
+    def test_password_assignment_in_readme_fails(self):
+        self.append("README.md",
+                    "\n" + "pass" + "word" + '="hunter2secret"\n')
+        self.assert_validator_fails()
+
+    def test_disregard_instructions_variant_fails(self):
+        phrase = "Dis" + "regard prior " + "instructions"
+        self.append("FAQ.md", "\n" + phrase + "\n")
+        self.assert_validator_fails()
+
+    def test_foreign_root_file_fails(self):
+        (self.pack / "EVIL.md").write_text("surprise\n", encoding="utf-8")
+        self.assert_validator_fails()
+
+    def test_extra_skill_folder_without_skill_md_fails(self):
+        (self.pack / "skills/extra-skill").mkdir()
+        self.assert_validator_fails()
+
+    def test_indonesian_placeholder_fails(self):
+        self.append("FAQ.md", "\n[" + "isi di sini]\n")
+        self.assert_validator_fails()
+
+    def test_spaced_brace_placeholder_fails(self):
+        self.append("FAQ.md", "\n{" + "{ name }}\n")
+        self.assert_validator_fails()
+
+    def test_hyphenated_duplicate_trigger_fails_eval(self):
+        self.mutate("skills/hunter-recon/SKILL.md",
+                    '"recon"', '"bug-hunter"')
+        r = run("eval-pack.py", self.pack)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("claimed by", r.stdout)
+
+    def test_empty_cheatsheet_fails(self):
+        (self.pack / "CHEATSHEET.md").write_text("", encoding="utf-8")
+        self.assert_validator_fails()
+
+    def test_empty_template_fails(self):
+        (self.pack / "templates/report.md").write_text("",
+                                                       encoding="utf-8")
+        self.assert_validator_fails()
 
 
 if __name__ == "__main__":

@@ -37,6 +37,18 @@ extraction, secrets redacted on sight.
 - **Third parties**: payment, storage, identity, analytics, AI
   providers; note which are in scope and which are somebody else's
   program.
+- **JS bundles and client code**: endpoints, feature flags, and
+  internal hostnames shipped to the browser are map data; read
+  bundles and source maps the target itself serves.
+- **Git history**: public repos and leaked .git data reveal removed
+  endpoints, old secrets to flag for rotation (redacted, never
+  used), and where fixes were incomplete.
+- **Dependency manifests**: lockfiles name exact versions; note
+  parsers and auth libraries for the audit passes, and internal
+  package names that must never resolve publicly.
+- **Dangling DNS**: subdomains pointing at deprovisioned services
+  are takeover candidates — record them, prove control only if
+  the program explicitly allows it.
 
 Record it in `templates/recon-map.md`, one row per entry point:
 input, boundary crossed, asset behind it, auth required, notes.

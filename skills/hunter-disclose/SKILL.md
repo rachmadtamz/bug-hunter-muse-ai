@@ -11,7 +11,8 @@ whether a good finding becomes a good outcome.
 
 ## Guard
 
-Use only the program's official channel; never test a fix on
+Only authorized findings are submitted, through the program's
+official channel only; never test a fix on
 production beyond what the program invites for retest. Keep
 details inside the embargo and disclosure rules from the scope
 card. Redact secrets in every follow-up. No public hints, no

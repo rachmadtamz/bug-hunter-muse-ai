@@ -12,6 +12,7 @@ Find the right document by the question you are asking.
 | What was distilled from which source, item by item? | [SOURCE-COVERAGE.md](../SOURCE-COVERAGE.md) |
 | Who gets credit, what licenses? | [ATTRIBUTION.md](../ATTRIBUTION.md) |
 | What changed per version? | [CHANGELOG.md](../CHANGELOG.md) |
+| What did the gap hunt find and fix? | [GAP-HUNT.md](../GAP-HUNT.md) |
 | Scope card for a program | [templates/scope.md](../templates/scope.md) |
 | Attack-surface map | [templates/recon-map.md](../templates/recon-map.md) |
 | One finding, evidence pack | [templates/finding.md](../templates/finding.md) |

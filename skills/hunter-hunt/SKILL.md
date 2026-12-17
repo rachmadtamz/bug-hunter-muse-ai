@@ -29,18 +29,38 @@ catalogues, then translate each into this target's concrete shape:
 - **Authentication and session**: token lifecycle, reset and invite
   flows, session fixation or non-revocation, MFA bypass paths,
   credential stuffing surface the program actually rewards.
-- **Injection and parsing**: SQL/NoSQL/command/template injection,
-  SSRF to internal services, XXE, deserialization, path traversal,
-  upload handling that trusts names or types.
+- **Identity protocols**: JWT alg confusion (none, RS-to-HS), weak
+  or attacker-chosen kid, missing aud/iss/exp checks; OAuth
+  redirect_uri matching, missing state/PKCE, code replay; OIDC
+  nonce and discovery-document trust; SAML signature wrapping,
+  XXE in assertions, audience/recipient not verified. Identity
+  bugs pay because the victim is every account.
+- **Injection and parsing**: SQL/NoSQL/command injection, SSRF to
+  internal services, path traversal, upload handling that trusts
+  names or types. Parser depth: XXE entity expansion, unsafe
+  deserialization gadget reach, template injection escaping the
+  sandbox, zip slip on archive extraction, ReDoS on attacker-sized
+  input, prototype pollution merging into auth decisions, and
+  timing side-channels on token or password comparison.
 - **Business logic**: race conditions on balances and quotas,
   negative or overflow amounts, workflow steps skippable by direct
   request, price or state tampering.
 - **Client side**: stored/reflected XSS with a real victim path,
-  CSRF on state-changing actions, cache poisoning only where the
-  program allows the probe and isolation is proven first.
+  CSRF on state-changing actions, clickjacking where a framed
+  sensitive action lacks frame protection, open redirect chained
+  into OAuth or phishing, cache poisoning only where the program
+  allows the probe and isolation is proven first — unkeyed headers
+  and fat-GET tricks are the usual vectors.
+- **Protocol edge**: request smuggling where front/back parsers
+  disagree on length, host-header injection into password-reset
+  links and cache keys, CRLF splitting into headers or logs,
+  WebSocket origin checks missing on authenticated sockets, CORS
+  reflecting arbitrary origins with credentials.
 - **API and protocol**: mass assignment, excessive data exposure,
-  GraphQL/RPC authorization per field, webhook signature gaps,
-  rate-limit absence on sensitive operations.
+  webhook signature gaps, rate-limit absence on sensitive
+  operations. GraphQL depth: per-field authorization, batching and
+  aliasing to bypass rate limits, introspection left on in
+  production, query-cost exhaustion.
 - **Mobile and desktop**: deep-link handling, local IPC trust,
   exported components, update-channel integrity — only the parts
   the program scopes.
@@ -48,11 +68,21 @@ catalogues, then translate each into this target's concrete shape:
   order, oracle manipulation, share/reserve math on live balances,
   admin-key powers, upgrade paths. Local fork or testnet proof;
   never mainnet value at risk.
-- **Cloud and deployment**: exposed storage, metadata endpoints,
-  leaked manifests or VCS data, edge cache rules — perimeter leads
-  are leads, not findings, until impact is shown.
-- **AI/agent surface**: prompt injection that reaches tools, data,
-  or other tenants; tool-call authorization gaps; memory poisoning;
+- **Cloud and deployment**: exposed storage, leaked manifests or
+  VCS data, edge cache rules, subdomain takeover on dangling DNS.
+  IAM depth: over-broad roles reachable from a low-privilege
+  principal, pass-role and policy-version escalation, metadata
+  endpoint chained from SSRF to credentials. Perimeter leads are
+  leads, not findings, until impact is shown.
+- **Supply chain**: dependency confusion on internal package
+  names, typosquatting lookalikes in manifests, CI/CD poisoning
+  through untrusted pull-request code, mutable action tags, and
+  build secrets reachable from fork workflows. Prove reachability
+  in the target's own pipeline, not in theory.
+- **AI/agent surface**: prompt injection — direct, indirect via
+  retrieved or tool-returned content, and stored in memory — that
+  reaches tools, data, or other tenants; tool-call authorization
+  gaps; memory poisoning;
   agents holding wallet or transaction authority without spend
   limits, pre-send simulation, or circuit breakers. The model is
   untrusted input handling, not magic.

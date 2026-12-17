@@ -1,6 +1,6 @@
 ---
 name: bug-hunter-muse-ai
-description: Router for the Bug Hunter Muse AI pack, bug hunting for your own code, competitions, authorized security research, and bounty programs. Use at the start of any bug hunt, or when the user says "bug hunter", "bug hunting", "berburu bug", "bug bounty", "bounty", "hunt vulnerabilities", "cari celah keamanan", "mode max", "gas penuh", "quick", "cepat saja", "deep", "mendalam", "stop max", "normal mode", or asks which bounty skill applies. Owns the hunt and findings destined for a program or disclosure; the coding pack owns the fix.
+description: Router for the Bug Hunter Muse AI pack, bug hunting for your own code, competitions, authorized security research, and bounty programs. Use at the start of any bug hunt, or when the user says "bug hunter", "bug hunting", "berburu bug", "bug bounty", "bounty", "hunt vulnerabilities", "cari celah keamanan", "mode max hunt", "gas penuh berburu bug", "quick hunt", "deep hunt", "hentikan mode max hunt", or asks which bounty skill applies. Bare depth words without hunt/bounty context belong to the coding router, not here. Owns the hunt and findings destined for a program or disclosure; the coding pack owns the fix.
 ---
 
 # Bug Hunter Muse AI — Router

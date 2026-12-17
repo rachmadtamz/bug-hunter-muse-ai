@@ -11,7 +11,8 @@ hurt, how to reproduce, why it matters, how to fix.
 
 ## Guard
 
-Report through the program's official channel only. Redact
+Report only findings from authorized testing, through the
+program's official channel only. Redact
 secrets, tokens, and personal data from every screenshot, request,
 and log. Do not publish details outside the disclosure rules the
 scope card recorded. One finding per report unless the program
