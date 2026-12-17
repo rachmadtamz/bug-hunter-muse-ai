@@ -49,6 +49,17 @@ extraction, secrets redacted on sight.
 - **Dangling DNS**: subdomains pointing at deprovisioned services
   are takeover candidates — record them, prove control only if
   the program explicitly allows it.
+- **Languages and toolchain**: detect each language from
+  manifests and extensions (`Cargo.toml`, `go.mod`,
+  `package.json`, `composer.json`, `Gemfile`, `pom.xml`,
+  `*.tf`, Dockerfiles) and record them on the map. The detected
+  set decides which `hunter-hunt` language lenses load and
+  which scanners/fuzzers in `docs/tooling.md` are even
+  candidates. Note build-time code execution surface
+  (`build.rs`, proc-macros, install scripts, CI definitions) —
+  it is supply chain, not just build plumbing. A language you
+  cannot identify gets flagged for official-documentation
+  reading before hypotheses, not guessed idioms.
 
 Record it in `templates/recon-map.md`, one row per entry point:
 input, boundary crossed, asset behind it, auth required, notes.

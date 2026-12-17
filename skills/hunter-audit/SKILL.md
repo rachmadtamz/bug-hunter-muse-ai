@@ -57,6 +57,15 @@ notes.
 - **Whole-repo pass**: map first (entry points, data flows, auth
   decisions), then read deep where a mistake costs most. Report
   what was not read.
+- **Language-lens pass**: run the detected language's lens from
+  `hunter-hunt` as an audit checklist — grep its signals
+  (`unsafe`/`unwrap`/`transmute` in Rust, `math/rand`/
+  `text/template`/discarded cancels in Go, deserialization and
+  eval sinks elsewhere), then trace each hit's input path.
+  Signals without attacker reach are notes. Scanner output
+  (`docs/tooling.md`) enters here as leads for the same tracing,
+  after verifying the tool is actually installed; never install
+  one without the user's permission.
 
 ## Reading discipline
 

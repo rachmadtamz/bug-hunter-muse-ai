@@ -1,6 +1,6 @@
 ---
 name: hunter-hunt
-description: Attack-hypothesis generation and worthiness filtering for bug bounty. Use when choosing what to test on a mapped surface, or when the user says "hipotesis serangan", "attack hypothesis", "kelas serangan", "OWASP", "bounty-worthy", "informative", "IDOR", "SSRF", "injection hunt". Kills local-only and informative leads early.
+description: Attack-hypothesis generation and worthiness filtering for bug bounty. Use when choosing what to test on a mapped surface, or when the user says "hipotesis serangan", "attack hypothesis", "kelas serangan", "OWASP", "bounty-worthy", "informative", "IDOR", "SSRF", "injection hunt", "lensa bahasa", "language lens". Kills local-only and informative leads early.
 ---
 
 # Hunter Hunt — Hypotheses Worth Money
@@ -96,6 +96,108 @@ catalogues, then translate each into this target's concrete shape:
 - **Configuration surface**: agent and CI configuration as attack
   surface — instructions, hooks, MCP/tool definitions, and
   settings that an attacker-controlled file could poison.
+
+## Language lenses
+
+The workflow is language-agnostic; the traps are not. Recon
+detects the language from manifests and extensions, then this
+lens loads. Signals are grep seeds, not verdicts — trace input
+to the sink before believing any of them. Unknown language:
+general principles plus the language's official documentation
+first, never guessed idioms.
+
+- **Rust** — signals: `unsafe`, `unwrap`/`expect`, `transmute`,
+  `from_raw_parts`, `set_len`, `as` casts, `extern "C"`,
+  `unsafe impl Send/Sync`, `build.rs`. Traps: unsafe blocks whose
+  invariants caller input can break (length, aliasing, lifetime);
+  FFI boundaries (missing NUL termination, panic unwinding across
+  `extern "C"`, ownership double-free); `unwrap`/`expect`/indexing
+  on attacker-shaped input as a panic denial-of-service;
+  arithmetic that panics in debug but wraps in release, and
+  `as`-cast truncation of lengths and amounts; manual `Send`/
+  `Sync` making shared mutable state race; async cancellation
+  between debit and credit, locks held across `.await`;
+  `build.rs` and proc-macros executing at build time, so their
+  dependencies are supply chain with code execution;
+  `lock().unwrap()` poisoning cascades, where one panic while
+  holding a lock fails every later user of it.
+- **Go** — signals: `math/rand`, `text/template`, `fmt.Sprintf`
+  near SQL, `defer` in loops, discarded cancel funcs, bare
+  goroutines writing shared maps. Traps: data races on maps and
+  counters (concurrent map write crashes the process);
+  goroutine leaks on unbuffered channels and unstopped tickers;
+  `math/rand` tokens and session ids; `text/template` where
+  `html/template` belongs; SQL built by string formatting;
+  `defer` inside loops exhausting files/connections; missing
+  `context` cancellation and timeouts on outbound calls;
+  int64-to-int32 and signed-to-unsigned conversion of amounts
+  and lengths; ignored `err` on authentication checks; session
+  or cache maps that grow without expiry, an unauthenticated
+  memory-exhaustion path.
+- **C/C++** — signals: `strcpy`, `sprintf`, `memcpy`, `malloc`,
+  `free`, casts, `sizeof` on pointers. Traps: buffer overflow
+  from length arithmetic, use-after-free and double free,
+  format-string with attacker format, signed-overflow undefined
+  behavior the optimizer exploits, uninitialized memory returned
+  across a boundary.
+- **JVM (Java/Kotlin/Scala)** — signals: `ObjectInputStream`,
+  `XMLDecoder`, SpEL/EL evaluation, reflection on class names,
+  `DocumentBuilderFactory` without feature hardening. Traps:
+  native deserialization gadget reach, XXE, expression-language
+  injection, class-loading from attacker names, annotation gaps
+  where a sibling endpoint carries the auth annotation.
+- **JS/TS** — signals: `eval`, `Function(`, `__proto__`,
+  `merge`/`extend` on request bodies, regex on unbounded input.
+  Traps: prototype pollution reaching auth decisions, eval of
+  data, ReDoS, npm supply chain (install scripts, typosquats,
+  compromised maintainers), JWT verified with attacker-chosen
+  algorithm.
+- **Python** — signals: `pickle`, `yaml.load` without SafeLoader,
+  `eval`/`exec`, `subprocess` with `shell=True`, Jinja string
+  templates from input. Traps: deserialization code execution,
+  SSTI escaping the sandbox, command injection through shell
+  strings, Django/Flask debug and mass-assignment settings in
+  production.
+- **PHP** — signals: `==` on tokens/hashes, `unserialize`,
+  `include` with request data, `md5`/`sha1` for passwords.
+  Traps: type juggling in loose comparison auth (`0 == "token"`),
+  object injection, local file inclusion, Laravel mass
+  assignment and raw-query escapes.
+- **Ruby/Rails** — signals: `permit!`, `YAML.load`, `ERB.new`
+  on input, `constantize` on params. Traps: mass assignment
+  past strong parameters, YAML deserialization, template
+  injection, class instantiation from attacker names.
+- **Swift/Kotlin mobile** — signals: deep-link handlers,
+  WebView JavaScript bridges, `UserDefaults`/SharedPreferences
+  for tokens. Traps: deep links reaching privileged actions
+  without auth, bridge methods exposed to any loaded page,
+  secrets outside keychain/keystore, exported components
+  trusting caller identity.
+- **Solidity** — signals: external calls before state updates,
+  `tx.origin`, `delegatecall`, spot-price oracle reads,
+  `selfdestruct`, initializer functions. Traps: reentrancy,
+  oracle manipulation, missing access control on admin and
+  upgrade paths, proxy initialization takeover, share-math
+  rounding against depositors.
+- **Move/Solana** — signals: account arguments without owner or
+  signer checks, `invoke` with attacker-chosen program id,
+  unchecked arithmetic in release profiles. Traps: missing
+  signer/owner validation, account substitution, PDA seed
+  confusion, arithmetic that wraps where the language profile
+  allows it.
+- **SQL, shell, config, IaC** — signals: string-built queries
+  and commands anywhere, Terraform/Kubernetes/Dockerfile
+  privilege (`privileged: true`, host network, root user),
+  public buckets and security groups, secrets in manifests.
+  Traps: injection through the one unparameterized query,
+  container escape surface, public exposure of internal
+  services, credentials committed beside the code that uses
+  them.
+
+Tooling per ecosystem — scanners, fuzzers, dependency audits,
+and the verify-before-claiming rules — lives in
+`docs/tooling.md`. A tool hit is a lead for `hunter-verify`,
+never a finding by itself.
 
 ## The worthiness filter
 

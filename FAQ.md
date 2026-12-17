@@ -38,11 +38,29 @@ hunter", "berburu bug", "cek scope", "PoC minimal") or name the
 skill ("pakai hunter-audit untuk modul ini"). Mode words ("mode
 max", "gas penuh") reach the router.
 
+## Which programming languages does it cover?
+
+The workflow is language-agnostic; the traps are not. Recon
+detects the stack from manifests and extensions, then
+`hunter-hunt` loads the matching language lens: Rust, Go, C/C++,
+JVM, JS/TS, Python, PHP, Ruby/Rails, Swift/Kotlin mobile,
+Solidity, Move/Solana, and SQL/shell/IaC. Each lens names the
+language's characteristic traps and grep signals. An unfamiliar
+language falls back to general principles plus that language's
+official documentation — honestly weaker than a native lens,
+and stated as such in the coverage ledger.
+
 ## Does it include scanners or exploit tooling?
 
-No. It is workflow and judgment: what to test, in what order, how
-to prove it, how to report it. It directs tools you already have
-and asks before running anything noisy, long, or paid.
+No bundled tools. [docs/tooling.md](docs/tooling.md) maps the
+scanners, fuzzers, and dependency audits per ecosystem (Semgrep,
+CodeQL, cargo audit/clippy/cargo-fuzz, govulncheck/staticcheck/
+race detector/go fuzz, npm audit, pip-audit/bandit,
+bundler-audit/brakeman, Trivy, gitleaks, AFL++/libFuzzer,
+sanitizers, Slither). Hard rules: Muse verifies a tool is
+installed before claiming or using it, never installs without
+your permission, scope binds tool runs, and tool output is leads
+for verification, not findings.
 
 ## Will it guarantee bounties?
 
@@ -77,6 +95,15 @@ hanya perencanaan.
 **Beda dengan coding-muse-ai?** Coding pemilik membangun dan
 memperbaiki; paket ini pemilik perburuan dan temuan; efisiensi
 pemilik gaya output dan memory.
+
+**Bahasa apa saja?** Workflow agnostik bahasa; lensa jebakan khas
+dimuat per stack terdeteksi (Rust, Go, C/C++, JVM, JS/TS, Python,
+PHP, Ruby, mobile, Solidity, Move/Solana, IaC). Bahasa tak dikenal:
+prinsip umum + dokumentasi resmi dulu, diakui lebih lemah.
+
+**Ada scanner bawaan?** Tidak. docs/tooling.md memetakan
+scanner/fuzzer per ekosistem; Muse memverifikasi tool terpasang
+dulu, tidak menginstal tanpa izin, dan output tool hanya lead.
 
 **Menjamin bounty?** Tidak. Paket ini menaikkan lantai kualitas:
 lebih sedikit laporan informative dan false positive, bukti lebih

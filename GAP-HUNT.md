@@ -88,3 +88,47 @@ dangling DNS.
 - The catalogue is distilled principle, not bundled scanners,
   corpora, or payload lists; depth per class is a prompt to
   reason, not an encyclopedia.
+
+## v0.3.0 language-lens fixtures (Rust and Go)
+
+Two planted fixtures, hunted statically by independent hunters
+following the v0.3.0 skills, without the answer key. Neither
+toolchain is installed on the test machine, so no compilation,
+no race detector, no runtime proof — trace-of-code verdicts only,
+labelled as such by both hunters.
+
+- Rust fixture: **12 of 12** planted bugs found, **0 false
+  positives** (5 decoys correctly cleared: constant-time compare,
+  checked arithmetic, canonicalized download path, parameterized
+  query, CString logging). Found: panic-on-header unwrap,
+  out-of-bounds `from_raw_parts`, invalid-bool transmute,
+  u16 overflow wrapping in release, uninitialized-memory
+  `set_len`, predictable timestamp token, timing-unsafe compare,
+  unsynchronized `unsafe impl Send/Sync` cache, async-cancellation
+  debit without credit, path traversal, SQL injection, FFI
+  string without NUL termination. Bonus sub-defects in the
+  transfer function (negative amount, no balance check, i64
+  wrap) and correctly parked leads (lock poisoning, TOCTOU,
+  session lifecycle absence).
+- Go fixture: **11 of 11** planted bugs found, **0 false
+  positives** (5 decoys cleared: crypto/rand token,
+  html/template, parameterized query, context-timeout fetch,
+  mutex-guarded session lookup). Found: math/rand session token,
+  unprotected map/counter data race, goroutine leak ignoring
+  context, text/template XSS, SQL injection, defer-in-loop file
+  exhaustion, path traversal, SSRF without timeout, discarded
+  cancel func, check-then-act withdrawal race, int64-to-int32
+  truncation. Bonus findings beyond the key: login issuing a
+  session for any user id without credentials, negative-amount
+  money creation, unbounded session-map growth.
+- No planted bug was missed, so no lens repair or regression
+  re-hunt was triggered. Two parked leads were promoted into
+  the lenses afterwards as sharpening: Rust lock-poisoning
+  cascades, Go unbounded session/cache growth.
+
+Honest limits, again: fixtures planted by the same team, hunters
+and judge the same model family, static reading only. The scores
+show the lenses point at the right traps in code written to
+contain them; they do not prove field performance, and no live
+bounty program, triage outcome, or other person's Muse has
+tested this pack yet.

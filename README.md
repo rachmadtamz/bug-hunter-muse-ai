@@ -1,6 +1,6 @@
 # Bug Hunter Muse AI
 
-![version](https://img.shields.io/badge/version-0.2.0-blue)
+![version](https://img.shields.io/badge/version-0.3.0-blue)
 ![skills](https://img.shields.io/badge/skills-9-green)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 ![for Muse](https://img.shields.io/badge/for-muse.ai-purple)
@@ -9,7 +9,7 @@
 audit, fuzzing, verification, reporting, disclosure. Maximum depth
 inside the fence — authorization is the fence, not a cap.*
 
-Version 0.2.0 — see [CHANGELOG.md](CHANGELOG.md) and the [GAP-HUNT.md](GAP-HUNT.md) record.
+Version 0.3.0 — see [CHANGELOG.md](CHANGELOG.md) and the [GAP-HUNT.md](GAP-HUNT.md) record.
 
 ## 60 seconds
 
@@ -25,7 +25,11 @@ for — not noisy local-only leads.
 **Difference:** a hard authorization gate before any testing, a
 worthiness filter that kills informative leads early, and no
 finding declared without a minimal reproduction and an independent
-second check.
+second check. The workflow is language-agnostic and the traps are
+not: per-language lenses (Rust, Go, C/C++, JVM, JS/TS, Python, PHP,
+Ruby, mobile, Solidity, Move/Solana, IaC) load from the detected
+stack, and [docs/tooling.md](docs/tooling.md) maps scanners and
+fuzzers per ecosystem.
 
 **Install — copy this to Muse:**
 
@@ -160,6 +164,9 @@ owner per function.
 - `tests/` — validator/eval tests including deliberate-failure
   cases. Run everything: `bash tests/run.sh`
 - `templates/` — scope card, recon map, finding, report, triage log.
+- [docs/tooling.md](docs/tooling.md) — scanner/fuzzer map per
+  ecosystem, with verify-before-claiming rules. The pack bundles
+  no tools and installs nothing without permission.
 - [CHEATSHEET.md](CHEATSHEET.md), [WALKTHROUGH.md](WALKTHROUGH.md),
   [FAQ.md](FAQ.md), [SECURITY.md](SECURITY.md),
   [SOURCE-COVERAGE.md](SOURCE-COVERAGE.md),
@@ -167,7 +174,7 @@ owner per function.
 
 ## Honest limits
 
-v0.2.0 is locally validated (validator, eval, tests) but not yet
+v0.3.0 is locally validated (validator, eval, tests) but not yet
 proven in a live bounty program, on another person's Muse, or
 against a real triage outcome. It distils principles from the
 source skills; it does not bundle their scanners, corpora, or
@@ -244,13 +251,21 @@ destruktif, tanpa pengambilan data, PoC seminimal mungkin, secret
 direduksi. Di luar scope berarti berhenti. Ini syarat bounty sah,
 bukan batas buatan — kedalaman di dalamnya tanpa plafon.
 
+**Bahasa apa saja?** Workflow-nya agnostik bahasa; jebakan khas
+tiap bahasa dimuat sebagai lensa (Rust, Go, C/C++, JVM, JS/TS,
+Python, PHP, Ruby, mobile, Solidity, Move/Solana, IaC) setelah
+recon mendeteksi stack dari manifest. Bahasa tak dikenal berarti
+prinsip umum plus dokumentasi resmi bahasa itu dulu. Peta
+scanner/fuzzer per ekosistem ada di docs/tooling.md; paket tidak
+membundel tool dan tidak menginstal apa pun tanpa izin.
+
 **Kompatibel dengan efisiensi-muse-ai dan coding-muse-ai:**
 efisiensi pemilik gaya output dan memory, coding pemilik siklus
 membangun dan perbaikan, paket ini pemilik perburuan dan temuan.
 Instal sebagian atau ketiganya; bersama total 24 skill tanpa
 tumpang tindih.
 
-**Jujur soal klaim:** v0.2.0 tervalidasi lokal (validator, eval,
+**Jujur soal klaim:** v0.3.0 tervalidasi lokal (validator, eval,
 tes lulus), tetapi belum terbukti di program bounty nyata, di Muse
 orang lain, atau terhadap hasil triage sungguhan. Paket ini tidak
 menjamin temuan, penerimaan laporan, atau pembayaran.

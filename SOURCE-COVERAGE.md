@@ -111,6 +111,23 @@ skills, so triggers stay one-owner-per-phase.
 | Parser depth (zip slip, ReDoS, prototype pollution, timing, XXE/deserialization/template) | ADA | `hunter-hunt`; Cloudflare catalogue principle |
 | Validator hardening (inventory, guard check, repo-wide secret scan) | ADA | `scripts/validate-pack.py`; found by attacking this pack itself, see GAP-HUNT.md |
 
+## v0.3.0 language lenses and tooling map (principle sources)
+
+| Item | Status | Where |
+|---|---|---|
+| Rust lens (unsafe soundness, FFI, panic paths, release overflow, Send/Sync, async cancellation, build.rs) | ADA | `hunter-hunt`; principle from Cloudflare security-audit memory-safety/FFI classes |
+| Go lens (data race, goroutine leak, math/rand, text/template, defer-in-loop, context, conversion) | ADA | `hunter-hunt`; memory-safety/concurrency principle + security-review checklist |
+| C/C++ lens (overflow, UAF, format string, signed-overflow UB) | ADA | `hunter-hunt`; Cloudflare memory-safety principle |
+| JVM lens (deserialization, XXE, SpEL/EL, reflection) | ADA | `hunter-hunt`; springboot/quarkus security lenses deepened |
+| JS/TS, Python, PHP lenses (prototype pollution, pickle/yaml, type juggling, unserialize) | ADA | `hunter-hunt`; security-review + django/laravel lenses deepened |
+| Ruby/Rails lens (strong parameters, YAML.load, ERB, constantize) | ADA | `hunter-hunt`; rails-security lens deepened |
+| Mobile lens (deep link, WebView bridge, keychain/keystore) | SEBAGIAN | `hunter-hunt`; Cloudflare desktop/mobile principle, no platform tooling carried |
+| Solidity + Move/Solana lenses (reentrancy, oracle, proxy, signer/owner checks) | ADA | `hunter-hunt`; defi-amm-security principle, Move/Solana account-validation added by this pack |
+| SQL/shell/config/IaC lens | ADA | `hunter-hunt`; perl-security taint principle generalized |
+| Language detection rule (manifests/extensions, unknown-language fallback) | ADA | Router, `hunter-recon`; added by this pack |
+| Tooling map per ecosystem with verify-before-claiming rules | ADA | `docs/tooling.md`; tool names/commands are public facts, selection and guard rules added by this pack. No tool is bundled |
+| Framework fix recipes per language | TIDAK DIAMBIL | Coding pack territory; this pack hunts, it does not patch |
+
 ## Added by this pack (not in sources)
 
 - Hard authorization gate as its own skill with three verdicts.

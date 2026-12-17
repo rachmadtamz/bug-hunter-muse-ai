@@ -49,6 +49,23 @@ touching a system the user has no right to test.
   are shared: on a hunt, this router owns depth; on a build, the
   coding router does.
 
+## Language and tooling
+
+The pipeline is language-agnostic; the traps are not. Recon
+detects the target's languages from manifests and file
+extensions (`Cargo.toml`, `go.mod`, `package.json`,
+`composer.json`, lockfiles, IaC files) and records them on the
+surface map; `hunter-hunt` then loads the matching language
+lens, and `hunter-audit`/`hunter-fuzz` use its signals and
+fuzzer choices. An unfamiliar language means general principles
+plus that language's official documentation before hypotheses,
+never guessed idioms. Scanners and fuzzers per ecosystem are
+mapped in `docs/tooling.md`, under hard rules: verify a tool is
+installed before claiming or using it, never install without
+the user's permission, scope binds tool runs exactly like
+manual testing, and tool output is leads for `hunter-verify`,
+not findings.
+
 ## Depth modes
 
 - `quick` — one known surface, one hypothesis: scope check, test,

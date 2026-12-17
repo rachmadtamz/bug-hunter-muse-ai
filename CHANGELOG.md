@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.3.0 — 2026-12-17
+- Language lenses and tooling map. The workflow was already
+  language-agnostic; the traps were not. `hunter-hunt` gains
+  per-language lenses with characteristic traps and grep
+  signals: Rust, Go, C/C++, JVM, JS/TS, Python, PHP, Ruby/Rails,
+  Swift/Kotlin mobile, Solidity, Move/Solana, SQL/shell/IaC.
+  Router and `hunter-recon` detect the stack from manifests and
+  extensions and load the matching lens; unknown languages fall
+  back to general principles plus official documentation, stated
+  honestly. New `docs/tooling.md` maps scanners, fuzzers, and
+  dependency audits per ecosystem (Semgrep, CodeQL, cargo
+  audit/clippy/cargo-fuzz, govulncheck/staticcheck/race/go fuzz,
+  npm audit, pip-audit/bandit, bundler-audit/brakeman, Trivy,
+  gitleaks, AFL++/libFuzzer, sanitizers, Slither) under hard
+  rules: verify a tool is installed before claiming or using
+  it, never install without permission, scope binds tool runs,
+  tool output is leads not findings. The pack still bundles no
+  tools. Language fixtures hunted statically by independent
+  hunters: Rust 12/12 planted bugs, Go 11/11, zero false
+  positives in both, bonus findings beyond the key; record and
+  limits in GAP-HUNT.md. Validator inventory and eval required
+  files cover the new doc.
+
 ## 0.2.0 — 2026-12-17
 - Gap hunt release; full record in GAP-HUNT.md. Hunting fixtures:
   14/14 planted bugs + 3 real bonus findings, held-out 5/5, zero

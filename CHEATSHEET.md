@@ -58,6 +58,16 @@ Max never widens scope. Depth works harder inside the fence.
 4. "Verifikasi temuan ini, PoC seminimal mungkin." → second check.
 5. "Tulis laporan bounty-nya, CVSS dibenarkan per metrik." → report.
 
+## Languages and tooling
+
+Recon detects the stack from manifests; the matching language
+lens loads (Rust, Go, C/C++, JVM, JS/TS, Python, PHP, Ruby,
+mobile, Solidity, Move/Solana, IaC). Unknown language: general
+principles + official docs first. Scanner/fuzzer map:
+[docs/tooling.md](docs/tooling.md). Tools are verified installed
+before use, never installed without permission, and their output
+is leads, not findings.
+
 ## Rules that never bend
 
 - Authorized targets and official programs only; scope, rate

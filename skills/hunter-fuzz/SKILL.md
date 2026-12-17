@@ -36,6 +36,14 @@ and the gentlest possible proof. Secrets in corpora are redacted.
   nested payloads, auth-state permutations.
 - **Contract invariant fuzzing** on a local fork: handler-based
   sequences with ghost variables tracking what must always hold.
+- **The ecosystem's own fuzzer first**: cargo-fuzz/libFuzzer for
+  Rust parsers, Go's native `go test -fuzz` plus `-race` for
+  concurrency, AFL++/libFuzzer with ASan/UBSan for C/C++,
+  property libraries (proptest, Hypothesis, fast-check) where
+  invariants are statable. The full map is `docs/tooling.md`.
+  Verify the fuzzer and toolchain are installed before planning
+  around them; never install without the user's permission, and
+  an absent toolchain means static audit, stated plainly.
 
 ## Run discipline
 

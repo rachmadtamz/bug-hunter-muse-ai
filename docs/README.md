@@ -13,6 +13,7 @@ Find the right document by the question you are asking.
 | Who gets credit, what licenses? | [ATTRIBUTION.md](../ATTRIBUTION.md) |
 | What changed per version? | [CHANGELOG.md](../CHANGELOG.md) |
 | What did the gap hunt find and fix? | [GAP-HUNT.md](../GAP-HUNT.md) |
+| Which scanner/fuzzer per ecosystem, under what rules? | [tooling.md](tooling.md) |
 | Scope card for a program | [templates/scope.md](../templates/scope.md) |
 | Attack-surface map | [templates/recon-map.md](../templates/recon-map.md) |
 | One finding, evidence pack | [templates/finding.md](../templates/finding.md) |

@@ -23,7 +23,8 @@ REQUIRED = [
     "README.md", "CHANGELOG.md", "CHEATSHEET.md", "WALKTHROUGH.md",
     "FAQ.md", "SECURITY.md", "SOURCE-COVERAGE.md", "ATTRIBUTION.md",
     "GAP-HUNT.md",
-    "LICENSE", "docs/README.md", "scripts/validate-pack.py",
+    "LICENSE", "docs/README.md", "docs/tooling.md",
+    "scripts/validate-pack.py",
     "scripts/eval-pack.py", "tests/test_scripts.py", "tests/run.sh",
     ".github/workflows/validate.yml",
 ]
