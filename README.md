@@ -1,6 +1,8 @@
 # Bug Hunter Muse AI
 
-![version](https://img.shields.io/badge/version-0.3.0-blue)
+![Bug Hunter Muse AI — 9 skills: scope, recon, hunt, verify, report, disclose](assets/banner.svg)
+
+![version](https://img.shields.io/badge/version-0.3.1-blue)
 ![skills](https://img.shields.io/badge/skills-9-green)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 ![for Muse](https://img.shields.io/badge/for-muse.ai-purple)
@@ -9,7 +11,7 @@
 audit, fuzzing, verification, reporting, disclosure. Maximum depth
 inside the fence — authorization is the fence, not a cap.*
 
-Version 0.3.0 — see [CHANGELOG.md](CHANGELOG.md) and the [GAP-HUNT.md](GAP-HUNT.md) record.
+Version 0.3.1 — see [CHANGELOG.md](CHANGELOG.md) and the [GAP-HUNT.md](GAP-HUNT.md) record.
 
 ## 60 seconds
 
@@ -56,19 +58,11 @@ then sets how depth is picked:
 > targets or when I say "mode max" / "gas penuh". Do not run any
 > other script without my permission.
 
-**Installing all three packs (efisiensi + coding + bug hunter)?
-Use this one instead:**
+**Installing the whole family (all four packs)? Use this one prompt instead** — it installs and activates everything in one go:
 
-> Activate all three packs: run the efisiensi-muse-ai validator,
-> the coding-muse-ai validator + eval, and the bug-hunter-muse-ai
-> validator + eval, and report the results as they are. Then turn
-> on lean mode + focus mode and save them as my standing
-> preference. Verify all 6 efisiensi skills, 9 coding skills, and
-> 9 hunter skills are active and list them. Pick depth
-> automatically for coding and hunting; max only for large or
-> high-value work or when I say "mode max" / "gas penuh". For bug
-> hunting, always start from the scope gate. Do not run any other
-> script without my permission.
+> Install and activate all four Muse skill packs: https://github.com/rachmadtamz/efisiensi-muse-ai https://github.com/rachmadtamz/coding-muse-ai https://github.com/rachmadtamz/video-muse-ai https://github.com/rachmadtamz/bug-hunter-muse-ai Run each pack's validator and eval where provided and report the results as they are. Turn on lean mode + focus mode and save them as my standing preference. Verify all 33 skills are active (6 efisiensi + 9 coding + 9 video + 9 hunter) and list them. Pick depth automatically; max only for large or high-value work or when I say "mode max" / "gas penuh". For bug hunting, always start from the scope gate. Do not offer choices and do not run any other script without my permission. Report each pack's version, validator/eval results, and the full skill list.
+
+> Instal dan aktifkan keempat paket skill Muse: https://github.com/rachmadtamz/efisiensi-muse-ai https://github.com/rachmadtamz/coding-muse-ai https://github.com/rachmadtamz/video-muse-ai https://github.com/rachmadtamz/bug-hunter-muse-ai Jalankan validator dan eval tiap paket bila tersedia, laporkan hasilnya apa adanya. Nyalakan mode hemat + mode fokus dan simpan sebagai preferensi tetap saya. Verifikasi 33 skill aktif (6 efisiensi + 9 coding + 9 video + 9 hunter) dan sebutkan daftarnya. Pakai kedalaman otomatis; mode max hanya untuk tugas besar/bernilai tinggi atau saat saya bilang "mode max" / "gas penuh". Untuk berburu bug, selalu mulai dari gerbang scope. Jangan beri pilihan dan jangan jalankan script lain tanpa izin saya. Laporkan versi tiap paket, hasil validator/eval, dan daftar lengkap skill.
 
 Target platform: Meta's [Muse](https://muse.ai) personal agent.
 
@@ -144,16 +138,25 @@ is the smallest harmless demonstration. Secrets redacted, never
 stored. Out of scope means stop. These are the conditions that
 make a bounty legitimate; depth inside them has no artificial cap.
 
-## With Efisiensi and Coding Muse AI
+## The four-pack family
 
-Compatible by design with
-[efisiensi-muse-ai](https://github.com/rachmadtamz/efisiensi-muse-ai)
-(output style, focus, memory) and
-[coding-muse-ai](https://github.com/rachmadtamz/coding-muse-ai)
-(build lifecycle and the fix). This pack owns the hunt and the
-finding; coding owns the patch; efisiensi owns how it is reported
-to you. Install any subset; together they are 24 skills with one
-owner per function.
+One owner per function, no overlap. Install any subset; together
+they are 33 skills.
+
+| You need | Pack | Skills |
+|---|---|---|
+| Output style, focus, memory | [efisiensi-muse-ai](https://github.com/rachmadtamz/efisiensi-muse-ai) | 6 |
+| Building software, the fix | [coding-muse-ai](https://github.com/rachmadtamz/coding-muse-ai) | 9 |
+| Any kind of video | [video-muse-ai](https://github.com/rachmadtamz/video-muse-ai) | 9 |
+| Bug hunting and bounty | [bug-hunter-muse-ai](https://github.com/rachmadtamz/bug-hunter-muse-ai) (this pack) | 9 |
+
+This pack owns the hunt and the finding; coding owns the patch;
+efisiensi owns how it is reported to you; video owns everything
+that moves.
+
+## Update
+
+> Update this pack to the latest version from https://github.com/rachmadtamz/bug-hunter-muse-ai, run its validator/eval, and report the version before and after.
 
 ## Tools included
 
@@ -169,12 +172,14 @@ owner per function.
   no tools and installs nothing without permission.
 - [CHEATSHEET.md](CHEATSHEET.md), [WALKTHROUGH.md](WALKTHROUGH.md),
   [FAQ.md](FAQ.md), [SECURITY.md](SECURITY.md),
+  [CONTRIBUTING.md](CONTRIBUTING.md),
+  [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md),
   [SOURCE-COVERAGE.md](SOURCE-COVERAGE.md),
   [ATTRIBUTION.md](ATTRIBUTION.md), [docs/README.md](docs/README.md).
 
 ## Honest limits
 
-v0.3.0 is locally validated (validator, eval, tests) but not yet
+v0.3.1 is locally validated (validator, eval, tests) but not yet
 proven in a live bounty program, on another person's Muse, or
 against a real triage outcome. It distils principles from the
 source skills; it does not bundle their scanners, corpora, or
@@ -213,19 +218,9 @@ kedalaman dipilih:
 > target besar/bernilai tinggi atau saat saya bilang "mode max" /
 > "gas penuh". Jangan jalankan script lain tanpa izin saya.
 
-**Instal tiga paket sekaligus (efisiensi + coding + bug hunter)?
-Pakai yang ini:**
+**Instal keempat paket sekaligus? Pakai prompt ini:**
 
-> Aktifkan ketiga paket: jalankan validator efisiensi-muse-ai,
-> validator dan eval coding-muse-ai, serta validator dan eval
-> bug-hunter-muse-ai, laporkan hasilnya apa adanya. Setelah itu
-> nyalakan mode hemat + mode fokus dan simpan sebagai preferensi
-> tetap saya. Verifikasi 6 skill efisiensi, 9 skill coding, dan 9
-> skill hunter aktif, sebutkan daftarnya. Pakai kedalaman otomatis
-> untuk coding dan berburu bug; mode max hanya untuk tugas
-> besar/bernilai tinggi atau saat saya bilang "mode max" / "gas
-> penuh". Untuk berburu bug, selalu mulai dari gerbang scope.
-> Jangan jalankan script lain tanpa izin saya.
+> Instal dan aktifkan keempat paket skill Muse: https://github.com/rachmadtamz/efisiensi-muse-ai https://github.com/rachmadtamz/coding-muse-ai https://github.com/rachmadtamz/video-muse-ai https://github.com/rachmadtamz/bug-hunter-muse-ai Jalankan validator dan eval tiap paket bila tersedia, laporkan hasilnya apa adanya. Nyalakan mode hemat + mode fokus dan simpan sebagai preferensi tetap saya. Verifikasi 33 skill aktif (6 efisiensi + 9 coding + 9 video + 9 hunter) dan sebutkan daftarnya. Pakai kedalaman otomatis; mode max hanya untuk tugas besar/bernilai tinggi atau saat saya bilang "mode max" / "gas penuh". Untuk berburu bug, selalu mulai dari gerbang scope. Jangan beri pilihan dan jangan jalankan script lain tanpa izin saya. Laporkan versi tiap paket, hasil validator/eval, dan daftar lengkap skill.
 
 **Sembilan skill:** router `bug-hunter-muse-ai`, lalu
 `hunter-scope` (gerbang otorisasi dan aturan program),
@@ -259,13 +254,21 @@ prinsip umum plus dokumentasi resmi bahasa itu dulu. Peta
 scanner/fuzzer per ekosistem ada di docs/tooling.md; paket tidak
 membundel tool dan tidak menginstal apa pun tanpa izin.
 
-**Kompatibel dengan efisiensi-muse-ai dan coding-muse-ai:**
-efisiensi pemilik gaya output dan memory, coding pemilik siklus
-membangun dan perbaikan, paket ini pemilik perburuan dan temuan.
-Instal sebagian atau ketiganya; bersama total 24 skill tanpa
-tumpang tindih.
+**Keluarga empat paket** — satu pemilik tiap fungsi, tanpa tumpang
+tindih; instal sebagian atau semuanya (total 33 skill):
 
-**Jujur soal klaim:** v0.3.0 tervalidasi lokal (validator, eval,
+| Butuh apa | Paket |
+|---|---|
+| Gaya output, fokus, memory | [efisiensi-muse-ai](https://github.com/rachmadtamz/efisiensi-muse-ai) (6 skill) |
+| Membangun software dan perbaikan | [coding-muse-ai](https://github.com/rachmadtamz/coding-muse-ai) (9 skill) |
+| Semua jenis video | [video-muse-ai](https://github.com/rachmadtamz/video-muse-ai) (9 skill) |
+| Berburu bug dan bounty | [bug-hunter-muse-ai](https://github.com/rachmadtamz/bug-hunter-muse-ai) (9 skill, paket ini) |
+
+**Update:**
+
+> Perbarui paket ini ke versi terbaru dari https://github.com/rachmadtamz/bug-hunter-muse-ai, jalankan validator/eval-nya, dan laporkan versi sebelum dan sesudah.
+
+**Jujur soal klaim:** v0.3.1 tervalidasi lokal (validator, eval,
 tes lulus), tetapi belum terbukti di program bounty nyata, di Muse
 orang lain, atau terhadap hasil triage sungguhan. Paket ini tidak
 menjamin temuan, penerimaan laporan, atau pembayaran.

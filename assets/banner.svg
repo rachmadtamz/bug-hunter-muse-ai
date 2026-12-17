@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Bug Hunter Muse AI, 9 skills: scope, recon, hunt, verify, report, disclose">
+  <rect width="1200" height="300" fill="#0d1117"/>
+  <rect width="1200" height="6" fill="#f85149"/>
+  <text x="60" y="92" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#f0f6fc">Bug Hunter Muse AI</text>
+  <text x="62" y="132" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#8b949e">9 skills for Muse — maximum depth inside the authorization fence</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" text-anchor="middle">
+    <rect x="60" y="180" width="150" height="52" rx="26" fill="#21262d" stroke="#f85149" stroke-width="2"/>
+    <text x="135" y="213" fill="#f0f6fc">scope</text>
+    <text x="228" y="213" fill="#8b949e">&#8594;</text>
+    <rect x="250" y="180" width="150" height="52" rx="26" fill="#21262d" stroke="#30363d" stroke-width="2"/>
+    <text x="325" y="213" fill="#f0f6fc">recon</text>
+    <text x="418" y="213" fill="#8b949e">&#8594;</text>
+    <rect x="440" y="180" width="150" height="52" rx="26" fill="#21262d" stroke="#30363d" stroke-width="2"/>
+    <text x="515" y="213" fill="#f0f6fc">hunt</text>
+    <text x="608" y="213" fill="#8b949e">&#8594;</text>
+    <rect x="630" y="180" width="150" height="52" rx="26" fill="#21262d" stroke="#30363d" stroke-width="2"/>
+    <text x="705" y="213" fill="#f0f6fc">verify</text>
+    <text x="798" y="213" fill="#8b949e">&#8594;</text>
+    <rect x="820" y="180" width="150" height="52" rx="26" fill="#21262d" stroke="#30363d" stroke-width="2"/>
+    <text x="895" y="213" fill="#f0f6fc">report</text>
+    <text x="988" y="213" fill="#8b949e">&#8594;</text>
+    <rect x="1010" y="180" width="150" height="52" rx="26" fill="#21262d" stroke="#3fb950" stroke-width="2"/>
+    <text x="1085" y="213" fill="#f0f6fc">disclose</text>
+  </g>
+</svg>

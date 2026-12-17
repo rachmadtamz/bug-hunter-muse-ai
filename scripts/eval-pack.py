@@ -26,7 +26,12 @@ REQUIRED = [
     "LICENSE", "docs/README.md", "docs/tooling.md",
     "scripts/validate-pack.py",
     "scripts/eval-pack.py", "tests/test_scripts.py", "tests/run.sh",
-    ".github/workflows/validate.yml",
+    "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "RELEASE-v0.3.1.md",
+    "assets/banner.svg",
+    ".github/workflows/validate.yml", ".github/dependabot.yml",
+    ".github/pull_request_template.md",
+    ".github/ISSUE_TEMPLATE/bug_report.md",
+    ".github/ISSUE_TEMPLATE/feature_request.md",
 ]
 
 

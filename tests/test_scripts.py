@@ -111,7 +111,7 @@ class TestDeliberateFailures(PackCopy):
         self.assertIn("claimed by", r.stdout)
 
     def test_version_mismatch_fails_eval(self):
-        self.mutate("CHANGELOG.md", "## 0.3.0", "## 0.4.0")
+        self.mutate("CHANGELOG.md", "## 0.3.1", "## 0.4.0")
         r = run("eval-pack.py", self.pack)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn("version mismatch", r.stdout)

@@ -28,8 +28,9 @@ of the pack; it is what makes hunting legitimate and payable.
 Coding owns building and fixing; this pack owns hunting and the
 finding. A defect headed for a program or disclosure is hunter
 territory; the patch and regression test in your codebase are
-coding territory. Efisiensi owns output style and memory across
-both. Install any subset.
+coding territory. Efisiensi owns output style, focus, and memory;
+video-muse-ai owns every kind of video. Four packs, 33 skills, one
+owner per function — install any subset.
 
 ## A skill did not trigger. Why?
 
@@ -70,8 +71,11 @@ payouts depend on the target and the program.
 
 ## Update / uninstall?
 
-Update: reinstall from the same URL; new versions replace the old
-skills. Uninstall: ask Muse to remove the 9 `hunter-*` skills
+Update — copy this to Muse:
+
+> Update this pack to the latest version from https://github.com/rachmadtamz/bug-hunter-muse-ai, run its validator/eval, and report the version before and after.
+
+Uninstall: ask Muse to remove the 9 `hunter-*` skills
 plus `bug-hunter-muse-ai` and validate the registry. Nothing else
 was installed: no binaries, no daemons, no accounts.
 
@@ -92,9 +96,10 @@ selalu, kedalaman otomatis.
 otorisasi tertulis, atau sistem sendiri. Scope tidak jelas berarti
 hanya perencanaan.
 
-**Beda dengan coding-muse-ai?** Coding pemilik membangun dan
+**Beda dengan paket lain?** Coding pemilik membangun dan
 memperbaiki; paket ini pemilik perburuan dan temuan; efisiensi
-pemilik gaya output dan memory.
+pemilik gaya output, fokus, dan memory; video pemilik semua jenis
+video. Empat paket, 33 skill, tanpa tumpang tindih.
 
 **Bahasa apa saja?** Workflow agnostik bahasa; lensa jebakan khas
 dimuat per stack terdeteksi (Rust, Go, C/C++, JVM, JS/TS, Python,
@@ -109,5 +114,9 @@ dulu, tidak menginstal tanpa izin, dan output tool hanya lead.
 lebih sedikit laporan informative dan false positive, bukti lebih
 bersih. Hasil akhir bergantung target dan program.
 
-**Update/uninstall?** Instal ulang dari URL yang sama untuk update;
-minta Muse menghapus 9 skill hunter untuk uninstall.
+**Update?** Kirim prompt ini ke Muse:
+
+> Perbarui paket ini ke versi terbaru dari https://github.com/rachmadtamz/bug-hunter-muse-ai, jalankan validator/eval-nya, dan laporkan versi sebelum dan sesudah.
+
+**Uninstall?** Minta Muse menghapus 9 skill hunter dan
+memvalidasi registry.

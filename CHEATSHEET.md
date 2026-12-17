@@ -20,7 +20,7 @@ One page. Every phase, trigger, and mode. English and Indonesian work.
 > targets or when I say "mode max" / "gas penuh". Do not run any
 > other script without my permission.
 
-All three packs installed? Use the combined activation prompt in
+All four packs? Use the combined install + activation prompt in
 [README.md](README.md) instead.
 
 ## Phase → skill → trigger words

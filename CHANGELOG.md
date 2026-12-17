@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.1 — 2026-12-17
+- Family and community release; no skill or trigger changes.
+  README (EN+ID) now presents the four-pack family
+  (efisiensi, coding, video, bug hunter — 33 skills) with a
+  need-to-pack table and one identical install + activation
+  prompt for all four packs, replacing the old three-pack
+  prompt; update prompts added to README and FAQ (EN+ID).
+  New CONTRIBUTING.md, CODE_OF_CONDUCT.md, issue templates
+  (with a hard rule: never report a third-party target's
+  vulnerability in a public issue; redact secrets), pull
+  request template, and Dependabot for GitHub Actions.
+  Banner at assets/banner.svg. Release notes ready to paste
+  in RELEASE-v0.3.1.md. Validator inventory and eval required
+  files cover every new file.
+
 ## 0.3.0 — 2026-12-17
 - Language lenses and tooling map. The workflow was already
   language-agnostic; the traps were not. `hunter-hunt` gains

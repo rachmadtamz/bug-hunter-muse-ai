@@ -22,14 +22,15 @@ TEMPLATES = ["scope.md", "recon-map.md", "finding.md", "report.md",
 # Exact inventory: anything not listed here fails validation.
 INVENTORY = {
     ".gitignore", "ATTRIBUTION.md", "CHANGELOG.md", "CHEATSHEET.md",
-    "FAQ.md", "GAP-HUNT.md", "LICENSE", "README.md", "SECURITY.md",
-    "SOURCE-COVERAGE.md", "WALKTHROUGH.md", "docs/README.md",
-    "docs/tooling.md",
+    "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "FAQ.md", "GAP-HUNT.md",
+    "LICENSE", "README.md", "RELEASE-v0.3.1.md", "SECURITY.md",
+    "SOURCE-COVERAGE.md", "WALKTHROUGH.md", "assets/banner.svg",
+    "docs/README.md", "docs/tooling.md",
     "scripts/eval-pack.py", "scripts/validate-pack.py",
     "tests/run.sh", "tests/test_scripts.py",
 } | {f"templates/{t}" for t in TEMPLATES} \
   | {f"skills/{s}/SKILL.md" for s in EXPECTED}
-DIRS = {"docs", "scripts", "skills", "templates", "tests"} \
+DIRS = {"assets", "docs", "scripts", "skills", "templates", "tests"} \
     | {f"skills/{s}" for s in EXPECTED}
 REQUIRED_WORDS = {  # required docs/templates must not be empty/thin
     **{f"templates/{t}": 40 for t in TEMPLATES},
@@ -37,6 +38,8 @@ REQUIRED_WORDS = {  # required docs/templates must not be empty/thin
     "FAQ.md": 100, "SECURITY.md": 50, "SOURCE-COVERAGE.md": 100,
     "ATTRIBUTION.md": 50, "CHANGELOG.md": 50, "GAP-HUNT.md": 100,
     "docs/README.md": 50, "docs/tooling.md": 300,
+    "CONTRIBUTING.md": 50, "CODE_OF_CONDUCT.md": 50,
+    "RELEASE-v0.3.1.md": 100,
 }
 SECRET = [
     r"sk-[A-Za-z0-9]{20,}", r"ghp_[A-Za-z0-9]{20,}",
